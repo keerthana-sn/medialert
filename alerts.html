@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="page"><h1>Expiry Alerts</h1><div class="cards">{% for n in notifications %}<div class="note {{n.type}}"><b>{{n.title}}</b><p>{{n.text}}</p></div>{% endfor %}</div></section>{% endblock %}

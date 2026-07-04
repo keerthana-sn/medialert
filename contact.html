@@ -1,0 +1,34 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page contactPremium">
+  <div class="contactHero glass">
+    <div>
+      <span class="pill">💌 Contact MediTrack</span>
+      <h1>Need help with medicine alerts or inventory?</h1>
+      <p>Send a message to the support team. This page is designed like a real product support center for pharmacies, clinics and hospitals.</p>
+      <div class="contactCards">
+        <div><i class="fa fa-envelope"></i><b>Email</b><small>support@meditrack.com</small></div>
+        <div><i class="fa fa-phone"></i><b>Phone</b><small>+91 98765 43210</small></div>
+        <div><i class="fa fa-location-dot"></i><b>Location</b><small>Bengaluru, Karnataka</small></div>
+      </div>
+    </div>
+    <div class="contactMascot">💊✨</div>
+  </div>
+  <div class="contactGrid">
+    <form class="glass form contactForm" method="post">
+      <h2>Send Message</h2>
+      <input name="name" placeholder="Your name">
+      <input name="email" placeholder="Email address">
+      <input name="subject" placeholder="Subject">
+      <textarea name="msg" placeholder="Write your message"></textarea>
+      <button class="btn fill bigBtn">Send Message</button>
+    </form>
+    <div class="glass supportPanel">
+      <h2>Quick Support</h2>
+      <div class="supportItem"><span>🔔</span><div><b>Alert help</b><p>Expiry alerts, email configuration and notification bell support.</p></div></div>
+      <div class="supportItem"><span>🚚</span><div><b>Supplier help</b><p>Trusted supplier records, GST details and purchase supplier tracking.</p></div></div>
+      <div class="supportItem"><span>📊</span><div><b>Report help</b><p>Medicine name graphs, inventory report and CSV export support.</p></div></div>
+      <div class="mapBox">📍 Demo Map Area<br><small>Pharmacy support location preview</small></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

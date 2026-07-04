@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page usersPage">
+  <div class="head cuteHead"><div><span class="pill"><i class="fa fa-users-gear"></i> Admin Only</span><h1>User Management</h1><p>Add multiple Admins and Staff accounts. Each person gets their own login and role-based access.</p></div></div>
+  <div class="grid twoCol userManageGrid">
+    <form class="glass form cuteUserForm" method="post">
+      <h2><i class="fa fa-user-plus"></i> Add New User</h2>
+      <label>Full Name<input name="name" placeholder="Example: Riya Pharmacy Staff" required></label>
+      <label>Email Login ID<input name="email" type="email" placeholder="staff@example.com" required></label>
+      <label>Phone Number<input name="phone" placeholder="9876543210"></label>
+      <label>Password<input name="password" type="text" placeholder="Create temporary password" required></label>
+      <label>Role<select name="role"><option value="staff">Staff</option><option value="admin">Admin</option></select></label>
+      <button class="btn fill bigBtn"><i class="fa fa-sparkles"></i> Create Account</button>
+      <p class="hint">For real use, admin creates accounts for every staff member instead of using demo users.</p>
+    </form>
+    <div class="glass usersListCard">
+      <h2><i class="fa fa-id-card"></i> Existing Users</h2>
+      <div class="userCards">
+        {% for u in users %}
+        <div class="userMini {{u.role}}User">
+          <div class="userAvatar"><i class="fa {{ 'fa-user-shield' if u.role=='admin' else 'fa-user-nurse' }}"></i></div>
+          <div><b>{{u.name}}</b><span>{{u.email}}</span><small>{{u.role|title}} • {{u.phone or 'No phone'}}</small></div>
+          {% if u.id != current_user.get('user_id') %}<form method="post" action="{{url_for('user_delete',uid=u.id)}}" onsubmit="return confirm('Remove this user?')"><button class="icon dangerBtn"><i class="fa fa-trash"></i></button></form>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

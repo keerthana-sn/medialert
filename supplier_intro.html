@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page supplierPublic">
+  <div class="glass contactHero">
+    <div>
+      <span class="pill">🚚 Trusted Supplier Suggestions</span>
+      <h1>Medicines should come from verified suppliers only</h1>
+      <p>This page gives a public intro about supplier safety. After login, the detailed supplier page stores supplier phone, email, GST number, address, license status, purchase records and reorder suggestions.</p>
+      <a class="btn fill" href="{{url_for('login_admin')}}">Login to manage suppliers</a>
+    </div>
+    <div class="contactMascot">🚚💊</div>
+  </div>
+  <div class="supplierMiniGrid publicSupplierGrid">
+    <div><b>Verified license</b><small>Check that supplier has proper license before purchase.</small></div>
+    <div><b>GST and invoice</b><small>Store GST number and invoice records for accountability.</small></div>
+    <div><b>Contact details</b><small>Keep phone, email and address for quick follow-up.</small></div>
+    <div><b>Reorder suggestion</b><small>When stock is low, system suggests previous trusted supplier.</small></div>
+  </div>
+</section>
+{% endblock %}

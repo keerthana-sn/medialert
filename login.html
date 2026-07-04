@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block content %}
+<section class="loginWrap cuteLoginWrap {{role}}Login">
+  <div class="loginIllustration glass">
+    <div class="floatingMed med1"><i class="fa fa-capsules"></i></div><div class="floatingMed med2"><i class="fa fa-bottle-medical"></i></div><div class="floatingMed med3"><i class="fa fa-stethoscope"></i></div>
+    <div class="bigMascot iconMascot"><i class="fa {{ 'fa-user-shield' if role=='admin' else 'fa-user-nurse' }}"></i></div>
+    <h2>{{ 'Admin Control Room' if role=='admin' else 'Staff Medicine Desk' }}</h2>
+    <p>{{ 'Full access to medicines, suppliers, reports and settings.' if role=='admin' else 'Quick access to inventory, alerts and stock updates.' }}</p>
+  </div>
+  <form class="glass form cuteLoginForm" method="post">
+    <span class="pill">{{role|title}} Login</span>
+    <h1>{{ 'Welcome Admin' if role=='admin' else 'Welcome Staff' }}</h1>
+    <label>Email Address</label>
+    <input name="email" type="email" placeholder="Email" value="{{ 'admin@demo.com' if role=='admin' else 'staff@demo.com' }}" required>
+    <label>Password</label>
+    <div class="pass cutePass"><input id="passwordInput" name="password" type="password" placeholder="Password" value="{{ 'admin123' if role=='admin' else 'staff123' }}" required><button type="button" class="eye"><i class="fa fa-eye"></i></button></div>
+    <button class="btn fill bigBtn"><i class="fa fa-lock-open"></i> Login as {{role|title}}</button>
+    <a class="mini centerMini" href="{{url_for('login_choice')}}"><i class="fa fa-arrow-left"></i> Choose another role</a>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero cuteHero">
+  <div>
+    <span class="pill">💊 Smart & Cute Pharmacy System</span>
+    <h1>Keep every medicine safe, stocked and trusted</h1>
+    <p>MediTrack helps pharmacies track expiry dates, trusted suppliers, low stock, disposal records, reports and alert messages from one beautiful dashboard.</p>
+    <div class="heroBtns"><a class="btn fill" href="{{url_for('demo_users')}}">View Demo Users</a><a class="btn ghost" href="{{url_for('features')}}">Explore Features</a></div>
+  </div>
+  <div class="cuteMedBox glass">
+    <div class="medMascot">🩺</div>
+    <h3>Medicine care made simple</h3>
+    <p>No manual checking. No missed expiry. No random suppliers.</p>
+    <div class="cuteChips"><span>💌 Alerts</span><span>🚚 Suppliers</span><span>📊 Reports</span></div>
+  </div>
+</section>
+<section class="cards home3">
+  <div><i class="fa fa-bell"></i><h3>30 & 7 Day Alerts</h3><p>Email and dashboard notifications for near-expiry medicines.</p></div>
+  <div><i class="fa fa-truck-medical"></i><h3>Trusted Suppliers</h3><p>Buy only from verified suppliers with license, GST and contact details.</p></div>
+  <div><i class="fa fa-chart-simple"></i><h3>Medicine Name Graphs</h3><p>Reports show actual medicine names, quantities, status and category details.</p></div>
+</section>
+<section class="supplierIntro page">
+  <div class="glass introPanel">
+    <span class="pill">🚚 Supplier Safety Intro</span>
+    <h2>We do not buy medicines randomly</h2>
+    <p>The system suggests trusted suppliers based on license status, GST number, contact details, delivery rating and purchase history. A short supplier intro is visible publicly, while the detailed supplier management page opens only after login.</p>
+    <div class="supplierMiniGrid">
+      <div><b>Apollo Distributors</b><small>Verified license • GST available • Fast delivery</small></div>
+      <div><b>MedPlus Wholesale</b><small>Trusted contact • Regular supplier • Good rating</small></div>
+      <div><b>HealthCare Pharma Supply</b><small>Reliable batches • Proper invoices</small></div>
+    </div>
+  </div>
+</section>
+<section class="cta"><h2>Built for pharmacies, clinics and hospitals</h2><p>Reduces wastage, improves safety and makes stock tracking easier.</p></section>
+{% endblock %}

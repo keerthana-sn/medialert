@@ -1,0 +1,47 @@
+{% extends 'base.html' %}{% block content %}
+<section class="page cuteFeaturesPage">
+  <div class="head cuteHead">
+    <div>
+      <span class="pill sparkle"><i class="fa fa-wand-magic-sparkles"></i> Smart Feature Studio</span>
+      <h1>Pick a feature and watch the demo panel change</h1>
+      <p>The selected feature becomes highlighted, the progress dots move, and the preview card changes with a new icon, color and sample output.</p>
+    </div>
+  </div>
+  <div class="featureShowcase">
+    <div class="featureMenu">
+      {% set feats=[
+      ('fa-bell','Expiry Alerts','Automatic 30-day and 7-day medicine expiry alerts','Expired, near-expiry and safe medicines are separated using attractive badges. The dashboard bell also shows urgent warnings instantly.','danger','7-day warning created for Insulin Injection'),
+      ('fa-envelope','Email Alert Center','Send alert updates to saved email/contact details','Admin can save receiver email and phone number. Real email can be enabled using Gmail SMTP app password, otherwise the system safely simulates alerts.','mail','Test email prepared for admin inbox'),
+      ('fa-truck-medical','Trusted Suppliers','Verified supplier records with trust details','Supplier name, phone, email, GST number, license status and rating are stored so medicines are purchased only from trusted sources.','supplier','Apollo Distributors suggested for reorder'),
+      ('fa-chart-simple','Medicine Name Graphs','Graphs show medicine names, not just numbers','Reports display category, status and expiry month with actual medicine names below the graph and in tooltip details.','chart','Dolo 650, ORS Powder and Insulin shown in graph'),
+      ('fa-trash-can','Disposal Tracking','Maintain record of expired medicine disposal','Expired medicines can be marked as disposed with quantity, reason, date and user name for proof and safety.','dispose','Pantoprazole moved to disposal record'),
+      ('fa-cart-plus','Smart Reorder','Low-stock medicines suggest reorder supplier','When quantity is below threshold, the system suggests reordering from the same trusted supplier.','reorder','ORS Powder reorder suggested'),
+      ('fa-clock-rotate-left','Activity Log','Track every important action','Admin and staff actions such as add, delete, disposal and settings update are stored for accountability.','activity','Staff updated medicine stock'),
+      ('fa-barcode','Batch Search','Find medicine using batch number or category','Useful for searching a specific medicine lot during expiry checking or supplier recall.','batch','Batch INS1008 found instantly')
+      ] %}
+      {% for icon,title,short,long,theme,sample in feats %}
+      <button class="featureTab {% if loop.first %}active{% endif %}" data-theme="{{theme}}" type="button" onclick="showFeature({{loop.index0}}, this)">
+        <span><i class="fa {{icon}}"></i></span>
+        <b>{{title}}</b>
+        <small>{{short}}</small>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="featurePreview glass featureMood danger" id="featurePreview">
+      <button class="mini backMini" onclick="history.back()"><i class="fa fa-arrow-left"></i> Back</button>
+      <div class="featureCounter"><b id="featureNumber">01</b><span>selected feature</span></div>
+      <div class="previewDots" id="previewDots">{% for f in feats %}<span class="{% if loop.first %}on{% endif %}"></span>{% endfor %}</div>
+      <div class="previewBubble"><i id="previewIcon" class="fa fa-bell"></i></div>
+      <span class="pill" id="previewStatus">Now viewing</span>
+      <h2 id="previewTitle">Expiry Alerts</h2>
+      <p id="previewText">Automatic 30-day and 7-day medicine expiry alerts</p>
+      <div id="previewLong" class="previewLong">Expired, near-expiry and safe medicines are separated using attractive badges. The dashboard bell also shows urgent warnings instantly.</div>
+      <div class="sampleOutput">
+        <b>Sample output</b>
+        <p id="sampleOutput">7-day warning created for Insulin Injection</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>window.featureData = {{ feats|tojson }};</script>
+{% endblock %}

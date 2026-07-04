@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% block content %}
+<section class="loginChoicePage">
+  <div class="loginChoiceHero glass">
+    <span class="pill"><i class="fa fa-heart-pulse"></i> Welcome to MediTrack</span>
+    <h1>Choose how you want to login</h1>
+    <p>Select Admin for full control or Staff for daily medicine work. Both pages are designed separately and use role-based access.</p>
+    <div class="loginRoleGrid">
+      <a class="roleCard adminRole" href="{{url_for('login_admin')}}">
+        <div class="roleIcon roleIconAdmin"><i class="fa fa-user-shield"></i></div>
+        <h2>Admin Login</h2>
+        <p>Manage medicines, suppliers, reports, settings and users.</p>
+        <span>Open Admin Panel <i class="fa fa-arrow-right"></i></span>
+      </a>
+      <a class="roleCard staffRole" href="{{url_for('login_staff')}}">
+        <div class="roleIcon roleIconStaff"><i class="fa fa-user-nurse"></i></div>
+        <h2>Staff Login</h2>
+        <p>View inventory, update stock, check alerts and daily records.</p>
+        <span>Open Staff Panel <i class="fa fa-arrow-right"></i></span>
+      </a>
+    </div>
+    <div class="cuteLoginFooter"><i class="fa fa-pills"></i> Safe stock &nbsp; • &nbsp; <i class="fa fa-truck-medical"></i> Trusted suppliers &nbsp; • &nbsp; <i class="fa fa-bell"></i> Smart alerts</div>
+  </div>
+</section>
+{% endblock %}

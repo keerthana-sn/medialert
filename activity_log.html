@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="page"><h1>Activity Log</h1><div class="glass">{% for a in activities %}<div class="activity"><b>{{a.type}}</b> {{a.text}} <small>{{a.created_at}}</small></div>{% endfor %}</div></section>{% endblock %}
